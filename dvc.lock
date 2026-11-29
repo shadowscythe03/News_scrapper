@@ -14,14 +14,14 @@ stages:
     outs:
     - path: data/raw/articles.db
       hash: md5
-      md5: bb018c0cec8a7376fea6a08487e9b3eb
+      md5: 828eddce761d9ecf3ccdba337c1d6a20
       size: 483328
   data_preprocessing:
     cmd: python scripts/preprocess_data.py
     deps:
     - path: data/raw/articles.db
       hash: md5
-      md5: bb018c0cec8a7376fea6a08487e9b3eb
+      md5: 828eddce761d9ecf3ccdba337c1d6a20
       size: 483328
     - path: src/classification/classifier.py
       hash: md5
@@ -30,12 +30,12 @@ stages:
     outs:
     - path: data/processed/features.pkl
       hash: md5
-      md5: a9610c4c341b1cb2467589b5346ce230
+      md5: b56334ae15be7781879adcf73984796d
       size: 219
     - path: data/processed/training_data.csv
       hash: md5
-      md5: 42f798d4bd886b92d4416024bed3eeaf
-      size: 571013
+      md5: 776c41684114c81821124c5b6cf0f747
+      size: 593100
   model_training:
     cmd: python scripts/train_models.py
     deps:
@@ -45,8 +45,8 @@ stages:
       size: 1770
     - path: data/processed/training_data.csv
       hash: md5
-      md5: 42f798d4bd886b92d4416024bed3eeaf
-      size: 571013
+      md5: 776c41684114c81821124c5b6cf0f747
+      size: 593100
     - path: src/classification/classifier.py
       hash: md5
       md5: b5ef13bde85b5724ad5adec3f623d1ca
@@ -65,22 +65,22 @@ stages:
       size: 489
     - path: models/metrics.json
       hash: md5
-      md5: c3c7d7de2bd3c4f5e4bf3169fab6a7e1
+      md5: 94c0ebf5906ea9defb15729cd4081dbb
       size: 105
     - path: models/sklearn_classifier.joblib
       hash: md5
-      md5: 5fd476e4306263246f237b6fc40eb3f3
-      size: 21711
+      md5: 2a85d56a74923810b473257c0512690e
+      size: 23983
     - path: models/tfidf_vectorizer.joblib
       hash: md5
-      md5: 3176ec19066cb485ce8f3f0c00a89459
-      size: 98248
+      md5: bec445a3818b2fbc76316e9a853510ef
+      size: 109917
   classification:
     cmd: python scripts/classify_articles.py
     deps:
     - path: data/raw/articles.db
       hash: md5
-      md5: bb018c0cec8a7376fea6a08487e9b3eb
+      md5: 828eddce761d9ecf3ccdba337c1d6a20
       size: 483328
     - path: models/label_encoder.joblib
       hash: md5
@@ -88,12 +88,12 @@ stages:
       size: 489
     - path: models/sklearn_classifier.joblib
       hash: md5
-      md5: 5fd476e4306263246f237b6fc40eb3f3
-      size: 21711
+      md5: 2a85d56a74923810b473257c0512690e
+      size: 23983
     - path: models/tfidf_vectorizer.joblib
       hash: md5
-      md5: 3176ec19066cb485ce8f3f0c00a89459
-      size: 98248
+      md5: bec445a3818b2fbc76316e9a853510ef
+      size: 109917
     - path: src/classification/classifier.py
       hash: md5
       md5: b5ef13bde85b5724ad5adec3f623d1ca
@@ -112,18 +112,18 @@ stages:
       size: 85
     - path: models/sklearn_classifier.joblib
       hash: md5
-      md5: 5fd476e4306263246f237b6fc40eb3f3
-      size: 21711
+      md5: 2a85d56a74923810b473257c0512690e
+      size: 23983
     outs:
     - path: evaluation/classification_report.txt
       hash: md5
-      md5: f8b7b6eb1283162a7018d3ed52219662
-      size: 416
+      md5: 70eef06e155541e0657585f648784fb6
+      size: 415
     - path: evaluation/confusion_matrix.png
       hash: md5
-      md5: 0e871ee47cd1b66ed899988c7beeb02e
-      size: 101755
+      md5: 94129b13a7d927e9c2fa5ea1c727af47
+      size: 98828
     - path: evaluation/metrics.json
       hash: md5
-      md5: 095bd75edcbff841de69814cd6178934
-      size: 1006
+      md5: 98d539a5b3673172633d80374745938b
+      size: 1000
